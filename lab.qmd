@@ -15,6 +15,19 @@ library(tidyverse)
 
 ### 2.1 Reading data and data preparation
 
+**Read in the soilpH dataset.**
+
+```{r}
+#| label: import-soil
+soilpH <- read_tsv("data/raw/soilpH.txt", show_col_types = FALSE)
+
+cat("Dataset dimensions (rows, columns):\n")
+print(dim(soilpH))
+
+cat("\nColumn names:\n")
+names(soilpH)
+```
+
 ### 2.2 Visualization
 
 ### 2.3 Mean values and variances
