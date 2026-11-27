@@ -9,6 +9,7 @@ title: "Statistics in Bioinformatics — Computer Exercise"
 #| message: false
 library(readxl)
 library(tidyverse)
+library(corrplot)
 ```
 
 ## 2. Continuous and categorical data — soil pH
@@ -88,6 +89,36 @@ pairs(
 
 **Observations:\**
 Ammonium, nitrate, and sulfur deposition were strongly positively correlated with one another. All three tended to be lower at higher latitudes.
+
+**Build a correlation plot**
+
+```{r}
+#| label: fig-soil-correlations
+#| fog-cap: "Pearson correlations among soil and site variables. Blue indicates positive correlation and red indicates negative correlations."
+#| fig-width: 8
+#| fig-height: 7
+
+soil_cor <- soilpH1 |> 
+  select(pH, lat, long, age, tempsum, NH4, NO3, s) |> 
+  cor(method = "pearson")
+
+soil_cor |> 
+  corrplot(
+    method = "color",
+    type = "upper",
+    order = "hclust",
+    diag = FALSE,
+    addCoef.col = "black",
+    number.cex = 0.8,
+    tl.col = "black",
+    tl.srt = 45,
+    title = "Correlations among Soil and Site Variables",
+    mar = c(0, 0, 2, 0)
+  )
+```
+
+**Observations\**
+The correlation matrix confirms the previous observations in the scatterplot matrix. Ammonium (NH₄), nitrate (NO₃), and sulfur deposition were strongly positively correlated with one another, with the strongest correlation between ammonium and nitrate (r = 0.96). All three were negatively correlated with latitude, and nitrate had the strongest negative correlation with latitude (r = -0.94).
 
 ### 2.3 Mean values and variances
 
