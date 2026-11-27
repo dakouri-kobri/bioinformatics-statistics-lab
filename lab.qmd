@@ -15,7 +15,7 @@ library(tidyverse)
 
 ### 2.1 Reading data and data preparation
 
-**Read in the soilpH dataset.**
+Read in the soilpH dataset.
 
 ```{r}
 #| label: import-soil
@@ -28,7 +28,51 @@ cat("\nColumn names:\n")
 names(soilpH)
 ```
 
+Create a new variable—*location—and* recode *soil* and *texture* as factors.
+
+```{r}
+#| label: prepare-soil-variables
+soilpH1 <- soilpH |>
+  mutate(
+    soil = factor(soil),
+    texture = factor(texture),
+    location = case_when(
+      lat < 61 ~ "South",
+      lat >= 61  ~ "North"
+    )
+  )
+```
+
+```{r}
+cat("Initial soilPH dataset, soilPH")
+head(soilpH)
+```
+
+```{r}
+cat("Transformed soilPH dataset, soilPH1")
+head(soilpH1)
+```
+
 ### 2.2 Visualization
+
+**Scatter plots and correlations**
+
+We interested in the continous variables
+
+```{r}
+#| label: fig-soil-ph-vs-latitude
+soilpH1 |> ggplot(
+  aes(x = lat, y = pH)
+) + 
+  geom_point() +
+  xlab("Latitude")+
+  ylab("pH in Soils") +
+  ggtitle("Soil pH vs. Latitude") +
+  theme_bw()
+```
+
+**Observations and interpretation:\**
+Soil pH tends to be higher at higher latitudes, although pH varies considerably among sites at similar latitudes.
 
 ### 2.3 Mean values and variances
 
