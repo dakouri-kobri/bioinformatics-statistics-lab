@@ -1,0 +1,14 @@
+# RStudio project settings specific to this computer
+/.Rproj.user/
+
+# Local R session history and workspace
+/.Rhistory
+/.RData
+/.Ruserdata
+
+# Quarto cache and rendered output
+/.quarto/
+/_output/
+
+# Original course datasets
+/data/raw/

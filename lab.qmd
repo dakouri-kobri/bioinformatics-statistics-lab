@@ -1,0 +1,32 @@
+---
+title: "Statistics in Bioinformatics — Computer Exercise"
+---
+
+## 1. Setup
+
+```{r}
+#| label: setup
+#| message: false
+library(readxl)
+library(tidyverse)
+```
+
+## 2. Continuous and categorical data — soil pH
+
+### 2.1 Reading data and data preparation
+
+### 2.2 Visualization
+
+### 2.3 Mean values and variances
+
+### 2.4 Dimension reduction
+
+### 2.5 Linear models
+
+## 3. Count data — fungal taxonomic units
+
+### 3.1 Preprocessing
+
+### 3.2 Visualization
+
+### 3.3 Statistical modelling of count data
