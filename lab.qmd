@@ -58,7 +58,7 @@ head(soilpH1)
 
 **Scatter plots and correlations**
 
-We interested in the continous variables
+We are interested in the continuous variables.
 
 ```{r}
 #| label: fig-soil-ph-vs-latitude
@@ -72,7 +72,8 @@ soilpH1 |> ggplot(
   theme_bw()
 ```
 
-**Observations and interpretation:\**
+**Observations and interpretation**
+
 Soil pH tends to be higher at higher latitudes, although pH varies considerably among sites at similar latitudes.
 
 ```{r}
@@ -87,7 +88,8 @@ pairs(
 )
 ```
 
-**Observations:\**
+**Observations**
+
 Ammonium, nitrate, and sulfur deposition were strongly positively correlated with one another. All three tended to be lower at higher latitudes.
 
 **Build a correlation plot**
@@ -117,7 +119,8 @@ soil_cor |>
   )
 ```
 
-**Observations\**
+**Observations**
+
 The correlation matrix confirms the previous observations in the scatterplot matrix. Ammonium (NH₄), nitrate (NO₃), and sulfur deposition were strongly positively correlated with one another, with the strongest correlation between ammonium and nitrate (r = 0.96). All three were negatively correlated with latitude, and nitrate had the strongest negative correlation with latitude (r = -0.94).
 
 **Scatter plot of soil's pH vs. latitude by soil type**
@@ -140,7 +143,8 @@ soilpH1 |>
   theme_bw()
 ```
 
-**Observations\**
+**Observations**
+
 The relationship between soil pH and latitude differed across soil types. For **soil type 1**, pH increased consistently with latitude, although this pattern was based on only five observations. For **soil type 2**, the positive association was mainly visible at the four northernmost sites, where pH was higher than at all other sites in that group. For **soil type 3**, pH varied widely at higher latitudes, making the overall upward trend less distinct.
 
 ```{r}
@@ -208,6 +212,49 @@ soilpH1 |>
 Median soil pH was similar in the North (3.71) and South (3.77). The middle 50% of pH values covered a slightly wider range in the North. Both regions had high-pH outliers, but the two highest observations were both in the North and exceeded pH 6.
 
 ### 2.3 Mean values and variances
+
+**Compute whole dataset mean and variance**
+
+```{r}
+#| label: whole-dataset-mean-variance
+
+soilpH1 |> 
+  summarize(
+    meanpH = mean(pH), varpH = var(pH)
+  )
+```
+
+**Compute means and variances by subgroups**
+
+```{r}
+#| label: means-variances
+soilpH1 |> 
+  group_by(soil) |> 
+  summarize(
+    meanpH = mean(pH),
+    varpH = var(pH),
+    n = n()
+  )
+```
+
+**Observations**
+
+The three soil structure have similar mean pH. However, soil 1 has less variation. This might be due to the small sample size (n = 5).
+
+**Add more statistics—*min* and *max***
+
+```{r}
+#| label: means-variances-min-max
+soilpH1 |> 
+  group_by(soil) |> 
+  summarize(
+    meanpH = mean(pH),
+    varpH = var(pH),
+    minpH = min(pH),
+    maxpH = max(pH),
+    n = n()
+  )
+```
 
 ### 2.4 Dimension reduction
 

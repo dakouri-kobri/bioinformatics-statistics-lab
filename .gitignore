@@ -12,3 +12,4 @@
 
 # Original course datasets
 /data/raw/
+**/*.quarto_ipynb
