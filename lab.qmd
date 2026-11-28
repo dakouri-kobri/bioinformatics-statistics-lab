@@ -776,4 +776,68 @@ out <- corrplot(
 
 Total read count seem positively correlated large number of retained OTUs.
 
+#### 3.3.3. Dimension reduction: NMDS
+
+**Fit the NMDS**
+
+```{r}
+#| label: fit-nmds-fungal-otu
+
+set.seed(123)
+
+mds_otu <- metaMDS(
+  newdataOTU[, 5:67],
+  distance = "bray",
+  k = 4,
+  trace = FALSE
+)
+
+mds_otu$stress
+```
+
+**Observation**
+
+The four-dimensional Bray–Curtis NMDS had a stress value of 0.159. The spider plot displays the first two axes of this ordination.
+
+**Plot the samples by treatment**
+
+```{r}
+#| label: fig-nmds-fungal-treatment
+#| fig-cap: "NMDS spider plot of fungal samples grouped by experimental treatment. The first two axes of the four-dimensional Bray–Curtis ordination are shown. Lines connect each sample to its treatment centroid."
+#| fig-width: 7
+#| fig-height: 6
+
+treatment <- factor(
+  newdataOTU$experiment,
+  levels = c("NotHeated", "Heated", "ControlWarm")
+)
+
+colours <- c("red", "blue", "darkgreen")
+shapes <- c(18, 16, 14)
+
+plot(
+  mds_otu$points[, 1:2],
+  col = colours[treatment],
+  pch = shapes[treatment],
+  asp = 1,
+  xlab = "NMDS1",
+  ylab = "NMDS2",
+  main = "NMDS of fungal samples by treatment"
+)
+
+ordispider(mds_otu, groups = treatment, label = TRUE)
+
+legend(
+  "topright",
+  legend = levels(treatment),
+  col = colours,
+  pch = shapes,
+  bty = "n"
+)
+```
+
+**Observations**
+
+The three treatments overlap considerably on the first two NMDS axes. The `ControlWarm` group is centred farther to the right on NMDS1, and the `Heated` group is centred lower on NMDS2 than `NotHeated`. These shifts suggest modest differences among treatments, but the samples do not form three distinct clusters.
+
 ### 3.4 Statistical modelling of count data
