@@ -638,8 +638,71 @@ Adding nitrate deposition improved prediction of soil pH in leave-one-out cross-
 
 ## 3. Count data — fungal taxonomic units
 
-### 3.1 Preprocessing
+### 3.1 Data import and assembly
 
-### 3.2 Visualization
+#### 3.1.1 Import the fungal OTU counts and sample metadata.
 
-### 3.3 Statistical modelling of count data
+```{r}
+#| label: import-fungal-otu-data
+
+OTU <- read_csv(
+  "data/raw/fungal_OTU_abundance_97.csv",
+  show_col_types = FALSE
+)
+explain <- read_csv(
+  "data/raw/explaining_variables.csv",
+  show_col_types = FALSE
+)
+
+cat("OTU dataset dimensions (rows, columns):\n")
+print(dim(OTU))
+
+cat("\nExplaining variables dataset dimensions (rows, columns):\n")
+print(dim(explain))
+
+
+# 150 rows, 2024 columns
+# 150 rows, 4 columns
+```
+
+#### 3.1.2 Calculate the total read count per sample.
+
+```{r}
+#| label: calculate-otu-read-totals
+
+OTU1 <- OTU |>
+  mutate(
+    total = rowSums(
+      pick(starts_with("OTU_"))
+    )
+  )
+
+OTU1 |>
+  select(Sample, total) |>
+  head()
+```
+
+#### 3.1.3 Join the sample metadata and OTU counts by sample ID.
+
+```{r}
+#| label: join-fungal-otu-data
+
+dataOTU <- explain |>
+  left_join(OTU1, by = "Sample")
+
+dataOTU |>
+  select(
+    Sample,
+    experiment, 
+    history1, 
+    history2, 
+    total
+  ) |>
+  head()
+```
+
+### 3.2 Preprocessing
+
+### 3.3 Visualization
+
+### 3.4 Statistical modelling of count data
