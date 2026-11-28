@@ -735,4 +735,45 @@ dim(newdataOTU)
 
 ### 3.3 Visualization
 
+#### 3.3.1. Calculate the correlation matrix of OTU
+
+```{r}
+#| label: calculate-otu-correlations
+
+cormat <- cor(
+  newdataOTU[, 4:67], 
+  method = "pearson"
+)
+
+cat("Dimension of the correlation matrix of OTU:\n")
+dim(cormat)
+```
+
+#### 3.3.2 Plot the correlations in OTU
+
+```{r}
+#| label: fig-otu-correlations
+#| fig-cap: "Pearson correlations among the 62 retained fungal OTUs, history2, and total read count across 150 samples. Blue indicates positive correlations and red indicates negative correlations. Variables are ordered by hierarchical clustering."
+#| fig-width: 10
+#| fig-height: 10
+
+out <- corrplot(
+  cormat,
+  method = "color",
+  order = "hclust",
+  hclust.method = "complete",
+  tl.srt = 90,
+  tl.cex = 0.5,
+  tl.col = "black",
+  diag = TRUE,
+  title = "Correlations among Fungal OTU Counts and Sample Variables",
+  cex.main = 1.6,
+  mar = c(0, 0, 4, 0)
+)
+```
+
+**Observation**
+
+Total read count seem positively correlated large number of retained OTUs.
+
 ### 3.4 Statistical modelling of count data
