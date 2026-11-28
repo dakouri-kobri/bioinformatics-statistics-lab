@@ -169,13 +169,13 @@ Soil pH tended to increase with latitude most clearly for texture 6, although pH
 
 ```{r}
 #| label: fig-soil-ph-soil-structure
-#| fig-cap: "Distribution of soil pH by soil type. The line inside each box mars the median,and the box spans the middle 50% of observations."
+#| fig-cap: "Distribution of soil pH by soil structure The line inside each box marks the median, and the box spans the middle 50% of observations."
 
 soilpH1 |> 
   ggplot(aes(x = soil, y = pH)) +
   geom_boxplot() +
   labs(
-    title = "Sooil pH by Soil Structure",
+    title = "Soil pH by Soil Structure",
     x = "Soil Structure",
     y = "Soil pH"
   ) +
@@ -185,6 +185,27 @@ soilpH1 |>
 **Observations**
 
 Median soil pH was similar across the three soil structures. Structure 2 had the widest interquartile range, while structure 3 had several unusually high pH values. Structure 1 had the narrowest interquartile range, although this group contained only five observations.
+
+**Build boxplot for pH for both sampling locations—north and south.**
+
+```{r}
+#| label: fig-soil-ph-location
+#| fig-cap: "Distribution of soil pH by sampling location—north and south. The line inside each box marks the median, and the box spans the middle 50% of observations."
+
+soilpH1 |> 
+  ggplot(aes(x = location, y = pH)) +
+  geom_boxplot() +
+  labs(
+    title = "Soil pH by Sampling Location",
+    x = "Sampling Location",
+    y = "Soil pH"
+  ) +
+  theme_bw()
+```
+
+**Observations**
+
+Median soil pH was similar in the North (3.71) and South (3.77). The middle 50% of pH values covered a slightly wider range in the North. Both regions had high-pH outliers, but the two highest observations were both in the North and exceeded pH 6.
 
 ### 2.3 Mean values and variances
 
