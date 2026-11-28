@@ -8,6 +8,7 @@ title: "Statistics in Bioinformatics — Computer Exercise"
 #| label: setup
 #| message: false
 
+library(caret)
 library(corrplot)
 library(ggrepel)
 library(readxl)
@@ -702,6 +703,35 @@ dataOTU |>
 ```
 
 ### 3.2 Preprocessing
+
+#### 3.2.1 Remove near-zero variables
+
+```{r}
+#| label: filter-near-zero-variance-default
+
+nearZerovariables <- nearZeroVar(dataOTU)
+newdataOTU_default <- dataOTU[, -nearZerovariables]
+
+cat("Near-zero-variance-filtered OTU dataset dimensions (rows, columns):\n")
+dim(newdataOTU_default)
+```
+
+#### 3.2.2 Remove near-zero variables with stricter criteria
+
+```{r}
+#| label: filter-near-zero-variance-custom
+
+removeVariables <- nearZeroVar(
+  dataOTU,
+  freqCut = 70 / 30,
+  uniqueCut = 40
+)
+
+newdataOTU <- dataOTU[, -removeVariables]
+
+cat("Near-zero-variance-filtered OTU dataset dimensions (rows, columns)\n with stricter criteria:\n")
+dim(newdataOTU)
+```
 
 ### 3.3 Visualization
 
