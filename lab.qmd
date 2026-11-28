@@ -120,6 +120,29 @@ soil_cor |>
 **Observations\**
 The correlation matrix confirms the previous observations in the scatterplot matrix. Ammonium (NH₄), nitrate (NO₃), and sulfur deposition were strongly positively correlated with one another, with the strongest correlation between ammonium and nitrate (r = 0.96). All three were negatively correlated with latitude, and nitrate had the strongest negative correlation with latitude (r = -0.94).
 
+**Scatter plot of soil's pH vs. latitude by soil type**
+
+```{r}
+#| label: fig-soil-ph-vs-latitude-by-soil-type
+#| fig-cap: "Soil pH versus latitude for each of the three soil types. Each point represents one observation"
+
+soilpH1 |> 
+  ggplot(aes(x = lat, y = pH)) +
+  geom_point() +
+  facet_wrap(
+    ~ soil, nrow = 1, labeller = label_both
+  ) +
+  labs(
+    title = "Soil pH and Latitude by Soil Type",
+    x = "Latitude (°N)",
+    y = "Soil pH"
+  ) +
+  theme_bw()
+```
+
+**Observations\**
+The relationship between soil pH and latitude differed across soil types. For **soil type 1**, pH increased consistently with latitude, although this pattern was based on only five observations. For **soil type 2**, the positive association was mainly visible at the four northernmost sites, where pH was higher than at all other sites in that group. For **soil type 3**, pH varied widely at higher latitudes, making the overall upward trend less distinct.
+
 ### 2.3 Mean values and variances
 
 ### 2.4 Dimension reduction
