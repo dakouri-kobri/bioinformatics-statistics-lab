@@ -577,6 +577,19 @@ The three soil types show no clear separation on the first two NMDS axes (\@fig-
 
 ### 2.5 Linear models
 
+Fit a basic linear regression (general linear model)
+
+```{r}
+#| label: lm-ph-latitude
+
+mod <- lm(pH ~ lat, data = soilpH1)
+summary(mod)
+```
+
+**Observations**
+
+Across the 143 soil samples, predicted soil pH increased by approximately 0.27 units per degree of latitude. The association was statistically significant (*p* \< 0.001), although latitude alone explained a modest proportion of the variation in soil pH (adjusted R² = 0.1665).
+
 ## 3. Count data — fungal taxonomic units
 
 ### 3.1 Preprocessing
