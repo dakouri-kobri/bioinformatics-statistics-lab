@@ -165,6 +165,27 @@ soilpH1 |>
 
 Soil pH tended to increase with latitude most clearly for texture 6, although pH also varied among the northern sites. Texture 5 showed a weaker upward trend, while textures 3 and 4 showed little consistent relationship. For texture 1, pH decreased across the three observed sites. Texture 7 had only one site at a lower latitude, and texture 8 had only one observation overall, so these panels provide limited evidence about a trend.
 
+**Build boxplot for pH for different levels of the categorical variable soil structure**
+
+```{r}
+#| label: fig-soil-ph-soil-structure
+#| fig-cap: "Distribution of soil pH by soil type. The line inside each box mars the median,and the box spans the middle 50% of observations."
+
+soilpH1 |> 
+  ggplot(aes(x = soil, y = pH)) +
+  geom_boxplot() +
+  labs(
+    title = "Sooil pH by Soil Structure",
+    x = "Soil Structure",
+    y = "Soil pH"
+  ) +
+  theme_bw()
+```
+
+**Observations**
+
+Median soil pH was similar across the three soil structures. Structure 2 had the widest interquartile range, while structure 3 had several unusually high pH values. Structure 1 had the narrowest interquartile range, although this group contained only five observations.
+
 ### 2.3 Mean values and variances
 
 ### 2.4 Dimension reduction
