@@ -133,7 +133,7 @@ soilpH1 |>
     ~ soil, nrow = 1, labeller = label_both
   ) +
   labs(
-    title = "Soil pH and Latitude by Soil Type",
+    title = "Soil pH and Latitude by Soil Structure Type",
     x = "Latitude (°N)",
     y = "Soil pH"
   ) +
@@ -142,6 +142,28 @@ soilpH1 |>
 
 **Observations\**
 The relationship between soil pH and latitude differed across soil types. For **soil type 1**, pH increased consistently with latitude, although this pattern was based on only five observations. For **soil type 2**, the positive association was mainly visible at the four northernmost sites, where pH was higher than at all other sites in that group. For **soil type 3**, pH varied widely at higher latitudes, making the overall upward trend less distinct.
+
+```{r}
+#| label: fig-soil-ph-vs-latitude-by-soil-texture
+#| fig-cap: "Soil pH versus latitude for each of the soil texture types. Each point represents one observation"
+
+soilpH1 |> 
+  ggplot(aes(x = lat, y = pH)) +
+  geom_point() +
+  facet_wrap(
+    ~ texture, ncol = 4, labeller = label_both
+  ) +
+  labs(
+    title = "Soil pH and Latitude by Soil Texture Type",
+    x = "Latitude (°N)",
+    y = "Soil pH"
+  ) +
+  theme_bw()
+```
+
+**Observations**
+
+Soil pH tended to increase with latitude most clearly for texture 6, although pH also varied among the northern sites. Texture 5 showed a weaker upward trend, while textures 3 and 4 showed little consistent relationship. For texture 1, pH decreased across the three observed sites. Texture 7 had only one site at a lower latitude, and texture 8 had only one observation overall, so these panels provide limited evidence about a trend.
 
 ### 2.3 Mean values and variances
 
