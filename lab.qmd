@@ -495,6 +495,86 @@ ggplot() +
 
 Longitude and temperature sum have the strongest negative loadings on PC3. Forest age has a smaller positive loading. PC3 explains 12.4% of the total variation in the eight standardized variables.
 
+#### 2.4.1 NMDS
+
+Fit the NMDS
+
+```{r}
+#| label: nmds-fitting
+
+set.seed(123)
+mds <- metaMDS(
+  soilpH1[
+    ,
+    c("pH", "age", "tempsum", "NH4", "NO3", "s")
+  ],
+  distance = "euclidean",
+  k = 4
+)
+
+mds$stress
+```
+
+Build North/South spider plot.
+
+```{r}
+#| label: fig-nmds-soil-region
+#| fig-cap: "NMDS spider plot of soil samples from southern Sweden (red diamonds) and northern Sweden (blue circles). The first two NMDS axes are shown. Lines connect each sample to the centre of its regional group."
+#| fig-width: 6
+#| fig-height: 5
+
+index <- ifelse(
+  soilpH1$location == "South",
+  1,
+  2
+)
+
+plot(
+  mds$points[, 1:2],
+  col = c("red", "blue")[index],
+  pch = c(18, 16)[index],
+  asp = 1,
+  main = "NMDS of Soil Samples by Region"
+)
+
+ordispider(
+  mds,
+  groups = soilpH1$location,
+  label = TRUE
+)
+```
+
+**Interpretation**
+
+Southern samples tend to lie higher on MDS2, while northern samples are more widely spread and extend toward lower MDS2 values. The two groups overlap, indicating **partial regional separation** on the first two NMDS axes.
+
+```{r}
+#| label: fig-nmds-soil-type
+#| fig-cap: "NMDS spider plot of soil samples grouped by soil type. Red diamonds represent type 1, blue circles represent type 2, and green symbols represent type 3. Lines connect each sample to its group centre."
+#| fig-width: 6
+#| fig-height: 5
+
+soil_structure <- soilpH1$soil
+
+plot(
+  mds$points[, 1:2],
+  col = c("red", "blue", "darkgreen")[soil_structure],
+  pch = c(18, 16, 14)[soil_structure],
+  asp = 1,
+  main = "NMDS of Soil Samples by Soil Type"
+)
+
+ordispider(
+  mds,
+  groups = soil_structure,
+  label = TRUE
+)
+```
+
+**Observations**
+
+The three soil types show no clear separation on the first two NMDS axes (\@fig-nmds-soil-type). Although their group centres occupy slightly different positions, the samples overlap extensively, with type 3 samples spread across the areas occupied by both types 1 and 2.
+
 ### 2.5 Linear models
 
 ## 3. Count data — fungal taxonomic units
