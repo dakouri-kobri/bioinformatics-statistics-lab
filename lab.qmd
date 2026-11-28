@@ -590,6 +590,52 @@ summary(mod)
 
 Across the 143 soil samples, predicted soil pH increased by approximately 0.27 units per degree of latitude. The association was statistically significant (*p* \< 0.001), although latitude alone explained a modest proportion of the variation in soil pH (adjusted R² = 0.1665).
 
+### 2.6 Cross-validation
+
+Determine predictive ability of *latitude*
+
+```{r}
+#| label: loocv-ph-latitude
+
+press_lat <- 0
+
+for (i in seq_len(nrow(soilpH1))) {
+  df_train <- soilpH1[-i, ]
+  df_test  <- soilpH1[i, ]
+  
+  mod_lat <- lm(pH ~ lat, data = df_train)
+  pred <- predict(mod_lat, newdata = df_test)
+  
+  press_lat <- press_lat + (df_test$pH - pred)^2
+}
+
+press_lat
+```
+
+Determine predictive ability of *latitude + NO3*
+
+```{r}
+#| label: loocv-ph-latitude-no3
+
+press_lat_no3 <- 0
+
+for (i in seq_len(nrow(soilpH1))) {
+  df_train <- soilpH1[-i, ]
+  df_test  <- soilpH1[i, ]
+  
+  mod_lat_no3 <- lm(pH ~ lat + NO3, data = df_train)
+  pred <- predict(mod_lat_no3, newdata = df_test)
+  
+  press_lat_no3 <- press_lat_no3 + (df_test$pH - pred)^2
+}
+
+press_lat_no3
+```
+
+**Observations**
+
+Adding nitrate deposition improved prediction of soil pH in leave-one-out cross-validation. PRESS decreased from **39.89** for latitude alone to **33.48** for latitude plus nitrate deposition, a **16.1% reduction** in total squared prediction error.
+
 ## 3. Count data — fungal taxonomic units
 
 ### 3.1 Preprocessing
