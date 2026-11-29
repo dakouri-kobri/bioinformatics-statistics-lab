@@ -11,6 +11,7 @@ title: "Statistics in Bioinformatics — Computer Exercise"
 library(caret)
 library(corrplot)
 library(ggrepel)
+library(mvabund)
 library(readxl)
 library(tidyverse)
 library(tibble)
@@ -931,3 +932,72 @@ drop1(mod.glm, test = "F")
 **Observations**
 
 After accounting for sequencing depth, both treatment and location were associated with the OTU_17 read rate (overall F-tests, both p \< 0.001). The estimated rate was 72% lower in Heated than in *ControlWarm* samples and 62% lower in North than in Central samples, holding the other predictor constant.
+
+#### 3.4.3 Running many models
+
+In Section 3.4.2, the read count was modeled for `OTU_17`. Here, a **negative binomial model will be fitted for each selected OTU** using the same predictors and sequencing-depth offset. Two questions are then asked: do the fungal counts **collectively** vary with treatment or location, and **which individual OTUs** show evidence of an association?
+
+**Select the OTUs**
+
+```{r}
+#| label: prepare-multiple-otu-models
+
+reducedOTU <- newdataOTU[, c(1:25, 67)]
+OTUnew <- mvabund(as.matrix(reducedOTU[, 5:25]))
+
+cat("Dimension of OTUnew:\n")
+dim(OTUnew)
+```
+
+**Visualize the OTU counts**
+
+```{r}
+#| label: fig-selected-otu-abundances
+#| fig-cap: "Read-count distributions for the most abundant OTUs in the selected subset. The horizontal axis uses a logarithmic transformation."
+
+boxplot(
+  OTUnew,
+  horizontal = TRUE,
+  las = 2,
+  main = "Read-count Distributions of Selected Fungal OTUs"
+)
+```
+
+**Fit and test the models**
+
+```{r}
+#| label: fit-multiple-otu-models
+
+mod1 <- manyglm(
+  OTUnew ~ experiment + history1 + offset(log(total)),
+  data = reducedOTU,
+  family = "negative.binomial"
+)
+
+otu_tests <- anova(mod1, p.uni = "unadjusted", nBoot = 99)
+otu_tests
+```
+
+**Observation**
+
+Across the 21 selected fungal OTUs, treatment was associated with the overall read-count profile, and location explained additional variation after accounting for treatment (both p = 0.01). Treatment associations were more widespread across individual OTUs. OTU_91 showed evidence of associations with both treatment and location (both unadjusted p = 0.01)
+
+**Plot `OTU_91` by location**
+
+```{r}
+#| label: fig-otu91-by-location
+#| fig-cap: "Distribution of OTU_91 read counts in Central and North samples. Points beyond the whiskers identify unusually high or low counts within each location."
+
+ggplot(reducedOTU, aes(x = history1, y = OTU_91)) +
+  geom_boxplot() +
+  labs(
+    title = "OTU_91 read counts by location",
+    x = "Location",
+    y = "OTU_91 read count"
+  ) +
+  theme_bw()
+```
+
+**Observations**
+
+The `OTU_91` read counts overlap considerably between Central and North. Central samples have a slightly higher median and a wider spread. Both locations have unusually high counts, with two points above the upper whisker in Central and one in North.
