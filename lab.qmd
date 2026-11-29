@@ -898,3 +898,36 @@ max(cooks.distance(mod.lm))
   Observation 133 has leverage similar to many other samples, but its exceptionally large residual gives it the largest Cook’s distance (about 0.72). It can therefore materially affect the fitted model.
 
 The residuals are strongly right-skewed, and their spread tends to increase with fitted read count. Observation 133 stands out as both an outlier and an influential observation. These patterns suggest that an ordinary linear model fits the raw `OTU_17` counts poorly and motivate using a count model that accounts for sequencing depth.
+
+#### 3.4.2 Generalized linear model
+
+Both treatment and location are significantly associated with the `OTU_17` read rate after accounting for sequencing depth. This section uses a quasi-Poisson model to compare samples that produced different total numbers of reads.
+
+**Fit the quasi-Poisson model**
+
+```{r}
+#| label: glm-otu17-treatment-location
+
+mod.glm <- glm(
+  OTU_17 ~ experiment + history1,
+  family = quasipoisson(link = "log"),
+  offset = log(total),
+  data = newdataOTU
+)
+
+summary(mod.glm)
+```
+
+```{r}
+round(exp(coef(mod.glm)), 3)
+```
+
+```{r}
+#| label: test-otu17-model-terms
+
+drop1(mod.glm, test = "F")
+```
+
+**Observations**
+
+After accounting for sequencing depth, both treatment and location were associated with the OTU_17 read rate (overall F-tests, both p \< 0.001). The estimated rate was 72% lower in Heated than in *ControlWarm* samples and 62% lower in North than in Central samples, holding the other predictor constant.
