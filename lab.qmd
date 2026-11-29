@@ -841,3 +841,60 @@ legend(
 The three treatments overlap considerably on the first two NMDS axes. The `ControlWarm` group is centred farther to the right on NMDS1, and the `Heated` group is centred lower on NMDS2 than `NotHeated`. These shifts suggest modest differences among treatments, but the samples do not form three distinct clusters.
 
 ### 3.4 Statistical modelling of count data
+
+#### 3.4.1 General linear model
+
+**Fit the model**
+
+```{r}
+#| label: lm-otu17-treatment-location
+
+mod.lm <- lm(
+  OTU_17 ~ experiment + history1, 
+  data = newdataOTU
+)
+summary(mod.lm)
+```
+
+**Observation**
+
+The adjusted R-squared is 0.02257. This means that only 2.257% of all variation in OTU_17 is explained by the model.
+
+**Plot the model diagnostics**
+
+```{r}
+#| label: fig-otu17-lm-diagnostics
+#| fig-cap: "Diagnostic plots for the linear model of OTU_17 read count by treatment and location. Numbered labels identify observations by their row in the dataset."
+#| fig-width: 9
+#| fig-height: 7
+
+old_par <- par(mfrow = c(2, 2), oma = c(0, 0, 4, 0))
+plot(mod.lm, sub.caption = "")
+mtext(
+  "Linear model diagnostics for OTU_17 read counts",
+  side = 3, outer = TRUE, line = 1, font = 2, cex = 1.5
+)
+par(old_par)
+```
+
+```{r}
+newdataOTU[133, c("Sample", "experiment", "history1", "OTU_17")]
+which.max(cooks.distance(mod.lm)) 
+max(cooks.distance(mod.lm))        
+```
+
+**Observations and interpretation**
+
+- Residuals vs Fitted: \
+  Observation 133 lies far above zero. The model substantially underpredicts its read count. The vertical stacks are expected because samples with the same treatment and location share a fitted value.
+
+- Q–Q Residuals:\
+  The upper tail bends sharply above the reference line, especially at observation 133. This indicates strongly right-skewed residuals and a departure from normality.
+
+- Scale–Location:\
+  The red line rises as fitted values increase. This suggests that residual spread increases with the predicted count, making the constant-variance assumption questionable.
+
+- Residuals vs Leverage:\
+  Observation 133 has leverage similar to many other samples, but its exceptionally large residual gives it the largest Cook’s distance (about 0.72). It can therefore materially affect the fitted model.
+
+The residuals are strongly right-skewed, and their spread tends to increase with fitted read count. Observation 133 stands out as both an outlier and an influential observation. These patterns suggest that an ordinary linear model fits the raw `OTU_17` counts poorly and motivate using a count model that accounts for sequencing depth.
